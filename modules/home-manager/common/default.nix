@@ -14,5 +14,6 @@
     "${nhModules}/groups/docs.nix"
     "${nhModules}/groups/cloud.nix"
     "${nhModules}/groups/data.nix"
+    "${nhModules}/groups/media.nix"
   ];
 }
