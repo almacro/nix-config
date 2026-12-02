@@ -154,6 +154,15 @@
           homeManager = inputs.home-manager-nixos;
         };
 
+        # Same nixvm base + a lightweight XFCE desktop, for running as a GUI
+        # vfkit VM (replace the ephemeral Ubuntu live frontend). Build/run in
+        # the guest; launch vfkit with --gui + virtio-gpu + virtio-input.
+        "nixvm-desktop" = mkNixosConfiguration {
+          system = "aarch64-linux";
+          hostname = "nixvm-desktop";
+          username = "almacro";
+        };
+
         # x86_64 Linux laptop on stable NixOS (nixos-26.05).
         "blackfish" = mkNixosConfiguration {
           system = "x86_64-linux";
