@@ -14,8 +14,8 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # tell the initrd to use the TPM
-  boot.initrd.systemd.enable = true;
+  # tell the initrd to use the TPM (systemd-initrd is the default since 26.11;
+  # the scripted initrd was removed, so boot.initrd.systemd.enable is implied)
   boot.initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "tpm2-device=auto" ];
 
   boot.lanzaboote = {
