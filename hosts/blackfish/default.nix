@@ -75,4 +75,5 @@
   system.stateVersion = "26.05";
 
   programs.zsh.enable = true;
+  programs.tmux.enable = true;
 }
