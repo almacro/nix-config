@@ -13,6 +13,7 @@
     nerd-fonts.symbols-only
     vlc
     handbrake
+    firefox
   ];
 
   home.stateVersion = "26.11";   # set once; do not bump on upgrades
