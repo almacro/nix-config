@@ -62,6 +62,12 @@
           gitKey = "CHANGEME"; # TODO: set GPG key for commit signing
           name = "almacro";
         };
+	"sadm" = {
+	  email = "alm4x1mu5+sadm@gmail.com";
+	  fullName = "System Manager";
+	  gitKey = "CHANGEME"; # TODO: set GPG key for commit signing
+          name = "sadm";
+	};
       };
 
       system = "aarch64-darwin";
@@ -164,6 +170,20 @@
         };
       };
 
+      # Standalone Home Manager on a non-NixOS host. Ubuntu 24.04, x86_64.
+      # Tracks the stable inputs, like blackfish.
+      homeConfigurations = {
+        "sadm@monidor" = home-manager-nixos.lib.homeManagerConfiguration {
+          pkgs = nixpkgs-nixos.legacyPackages.x86_64-linux;
+          extraSpecialArgs = {
+            inherit inputs outputs;
+            userConfig = users.sadm;
+            nhModules = "${self}/modules/home-manager";
+          };
+          modules = [ ./home/sadm/monidor ];
+        };
+      };
+      
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-rfc-style;
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-rfc-style;
     };
