@@ -9,7 +9,11 @@
 
   # p10k needs Nerd Font symbols; Home Manager installs them for fontconfig.
   fonts.fontconfig.enable = true;
-  home.packages = [ pkgs.nerd-fonts.symbols-only ];
+  home.packages = with pkgs; [
+    nerd-fonts.symbols-only
+    vlc
+    handbrake
+  ];
 
   home.stateVersion = "26.11";   # set once; do not bump on upgrades
 }
