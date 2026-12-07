@@ -1,14 +1,26 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   lock = "swaylock -f -c 000000";
+
+  # Suspend only if no remote (ssh) session is open.
+  suspendUnlessRemote = pkgs.writeShellScript "suspend-unless-remote" ''
+    lc=${pkgs.systemd}/bin/loginctl
+    for s in $($lc list-sessions --no-legend | ${pkgs.gawk}/bin/awk '{print $1}'); do
+      if [ "$($lc show-session "$s" -p Remote --value)" = yes ] \
+         && [ "$($lc show-session "$s" -p State --value)" != closing ]; then
+        exit 0
+      fi
+    done
+    exec ${pkgs.systemd}/bin/systemctl suspend
+  '';
 
   # one line: lock after 5 min, screen off after 6, suspend after 15, and always lock before any sleep
   idle = lib.concatStringsSep " " [
     "swayidle -w"
     "timeout 300 '${lock}'"
     "timeout 360 'swaymsg \"output * power off\"' resume 'swaymsg \"output * power on\"'"
-    "timeout 900 'systemctl suspend'"
+    "timeout 900 '${suspendUnlessRemote}'"
     "before-sleep '${lock}'"
   ];
 in
